@@ -1,0 +1,40 @@
+System.out.println("========== HERO TURN ==========");
+
+archer.useFirstSkill(skeleton);  // Thành công
+archer.useSecondSkill(monsters); // Archer has moved already
+archer.attack(dragon);           // Archer has moved already
+
+knight.attack(boar);             // Thành công
+knight.useFirstSkill(archer);     // Knight has moved already
+
+if (battleManager.checkBattleStatus(heroes, monsters)) {
+    return;
+}
+
+turnManager.nextTurn();
+
+skeleton.attack(knight);         // Bị Binding chặn
+dragon.attack(knight);           // Thành công
+dragon.attack(archer);           // Mini Dragon has moved already
+boar.attack(assassin);           // Thành công
+boar.attack(archer);             // Wild Boar has moved already
+
+if (battleManager.checkBattleStatus(heroes, monsters)) {
+    return;
+}
+
+turnManager.nextTurn();
+
+archer.attack(dragon);           // Được đánh lại ở Hero Turn mới
+knight.useFirstSkill(archer);     // Được dùng skill ở lượt mới
+
+if (battleManager.checkBattleStatus(heroes, monsters)) {
+    return;
+}
+
+turnManager.nextTurn();
+
+dragon.attack(assassin);         // Được đánh lại ở Monster Turn mới
+dragon.attack(knight);           // Mini Dragon has moved already
+
+battleManager.checkBattleStatus(heroes, monsters);
